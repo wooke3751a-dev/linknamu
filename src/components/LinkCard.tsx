@@ -2,8 +2,8 @@ import type { LinkItem } from "@/data/profile";
 
 type Props = {
   link: LinkItem;
-  /** 클릭 수 집계가 꺼져 있으면 undefined */
-  count?: number;
+  /** 클릭 수 (서버 값을 받기 전에는 0) */
+  count: number;
   onClick: () => void;
 };
 
@@ -19,11 +19,9 @@ export default function LinkCard({ link, count, onClick }: Props) {
       className="relative flex min-h-[3.75rem] w-full items-center justify-center rounded-[1.25rem] border border-white/70 bg-white/45 px-14 py-4 text-[0.9375rem] font-medium tracking-[-0.01em] shadow-[0_1px_2px_rgb(120_70_40/0.04),0_10px_28px_-14px_rgb(120_70_40/0.22)] backdrop-blur-xl transition duration-300 ease-out hover:-translate-y-px hover:bg-white/65 hover:shadow-[0_1px_2px_rgb(120_70_40/0.05),0_14px_32px_-14px_rgb(120_70_40/0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300/80 active:translate-y-0 active:bg-white/55 dark:border-white/10 dark:bg-white/[0.06] dark:shadow-[0_10px_28px_-14px_rgb(0_0_0/0.6)] dark:hover:bg-white/[0.1]"
     >
       {link.title}
-      {count !== undefined && (
-        <span className="absolute right-5 text-xs tabular-nums text-stone-400 dark:text-stone-500">
-          {count.toLocaleString()}회
-        </span>
-      )}
+      <span className="absolute right-5 text-xs tabular-nums text-stone-400 dark:text-stone-500">
+        {count.toLocaleString()}회
+      </span>
     </a>
   );
 }
