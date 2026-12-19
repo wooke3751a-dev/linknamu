@@ -32,7 +32,7 @@ export default function LinkList({ links }: Props) {
   };
 
   return (
-    <ul className="mt-8 flex w-full flex-col gap-3">
+    <ul className="mt-11 flex w-full flex-col gap-4">
       {links.map((link) => (
         <li key={link.id}>
           <LinkCard
