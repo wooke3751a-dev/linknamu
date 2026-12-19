@@ -2,7 +2,6 @@ import { MongoClient } from "mongodb";
 
 declare global {
   // 개발 모드 HMR이나 서버리스 재사용 시 연결이 계속 새로 생기지 않도록 전역에 캐시합니다.
-  // eslint-disable-next-line no-var
   var _mongoClientPromise: Promise<MongoClient> | undefined;
 }
 
